@@ -1,0 +1,20 @@
+[project.scripts]
+opensecai = "opensecai.main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opensecai"
+version = "0.1.0"
+description = "An open-source AI assistant and agent platform for research, learning, and authorized security practice."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    { name = "OpenSecAI Contributors" }
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

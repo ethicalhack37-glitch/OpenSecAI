@@ -1,0 +1,2 @@
+# OpenSecAI development dependencies
+# Testing and code-quality tools will be added after compatibility checks.

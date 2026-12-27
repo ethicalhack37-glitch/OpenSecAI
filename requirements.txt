@@ -1,0 +1,4 @@
+# OpenSecAI runtime dependencies
+fastapi==0.115.12
+pydantic==1.10.27
+uvicorn==0.58.0
