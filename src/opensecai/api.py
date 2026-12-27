@@ -1,23 +1,28 @@
 from fastapi import FastAPI
 
+from opensecai.core.config import settings
+
+
 app = FastAPI(
-    title="OpenSecAI",
+    title=settings.APP_NAME,
     description="An open-source AI assistant and agent platform.",
-    version="0.1.0",
+    version=settings.APP_VERSION,
 )
 
 
 @app.get("/")
 def home():
     return {
-        "project": "OpenSecAI",
+        "project": settings.APP_NAME,
+        "version": settings.APP_VERSION,
         "status": "running",
-        "message": "Welcome to OpenSecAI!"
+        "message": "Welcome to OpenSecAI!",
     }
 
 
 @app.get("/health")
 def health():
     return {
-        "status": "healthy"
+        "status": "healthy",
+        "environment": settings.ENVIRONMENT,
     }
