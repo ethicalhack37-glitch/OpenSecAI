@@ -1,17 +1,47 @@
+
+import os
 import unittest
 from dataclasses import FrozenInstanceError
+from unittest.mock import patch
 
-from opensecai.core.config import settings, get_bool, get_port
+from opensecai.core.config import (
+    settings,
+    load_settings,
+    get_bool,
+    get_port,
+)
 
 
 class TestConfig(unittest.TestCase):
 
     def test_default_settings(self):
-        self.assertEqual(settings.APP_NAME, "OpenSecAI")
-        self.assertEqual(settings.APP_VERSION, "0.1.0")
-        self.assertEqual(settings.ENVIRONMENT, "development")
-        self.assertEqual(settings.API_PORT, 8000)
-        self.assertTrue(settings.DEBUG)
+        with patch.dict(os.environ, {}, clear=True):
+            result = load_settings(env_file="/nonexistent/.env")
+
+        self.assertEqual(result.APP_NAME, "OpenSecAI")
+        self.assertEqual(result.APP_VERSION, "0.1.0")
+        self.assertEqual(result.ENVIRONMENT, "development")
+        self.assertEqual(result.API_HOST, "127.0.0.1")
+        self.assertEqual(result.API_PORT, 8000)
+        self.assertTrue(result.DEBUG)
+
+    def test_custom_environment_settings(self):
+        custom_env = {
+            "APP_NAME": "OpenSecAI-Test",
+            "APP_VERSION": "0.1.0",
+            "ENVIRONMENT": "testing",
+            "API_HOST": "127.0.0.1",
+            "API_PORT": "9000",
+            "DEBUG": "false",
+        }
+
+        with patch.dict(os.environ, custom_env, clear=True):
+            result = load_settings(env_file="/nonexistent/.env")
+
+        self.assertEqual(result.APP_NAME, "OpenSecAI-Test")
+        self.assertEqual(result.ENVIRONMENT, "testing")
+        self.assertEqual(result.API_PORT, 9000)
+        self.assertFalse(result.DEBUG)
 
     def test_valid_boolean_values(self):
         self.assertTrue(get_bool("true"))
